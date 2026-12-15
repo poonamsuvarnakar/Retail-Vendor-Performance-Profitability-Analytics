@@ -126,8 +126,6 @@ The Power BI dashboard summarizes retail sales, procurement, profitability, and 
 - Low-performing vendors.
 - Low-performing brands identified through sales and profit margin analysis.
 
-[View Power BI Dashboard File](dashboard/vendor_performance_dashboard.pbix)
-
 ## How to Run This Project
 
 1. Clone the repository (replace `yourusername` with your GitHub username):
@@ -159,7 +157,7 @@ The Power BI dashboard summarizes retail sales, procurement, profitability, and 
    - `notebooks/exploratory_data_analysis.ipynb`
    - `notebooks/vendor_performance_analysis.ipynb`
 
-6. Open `dashboard/vendor_performance_dashboard.pbix` in Power BI Desktop.
+6. Open dashboard/vendor_performance_dashboard.pbix in Power BI Desktop.
 
 ## Final Recommendations
 
@@ -174,4 +172,6 @@ The Power BI dashboard summarizes retail sales, procurement, profitability, and 
 **Poonam Dongre**  
 Aspiring Data Analyst | Microsoft Certified: PL-300 & DP-900
 
-<!-- Add your LinkedIn profile and email address here. -->
+<https://www.linkedin.com/in/poonam-suvarnakar-870a343b8/>
+<img width="818" height="487" alt="image" src="https://github.com/user-attachments/assets/35ad024d-33b4-4dad-a27f-f77d6c4ab83f" />
+
