@@ -1,162 +1,177 @@
+# 🧾 Retail Vendor Performance & Profitability Analytics
 
-# 🧾 Vendor Performance Analysis – Retail Inventory & Sales
-
-_Analyzing vendor efficiency and profitability to support strategic purchasing and inventory decisions using SQL, Python, and Power BI._
-
----
+Analyzing vendor efficiency, profitability, and inventory performance to support strategic purchasing and inventory decisions using SQL, Python, and Power BI.
 
 ## 📌 Table of Contents
-- <a href="#overview">Overview</a>
-- <a href="#business-problem">Business Problem</a>
-- <a href="#dataset">Dataset</a>
-- <a href="#tools--technologies">Tools & Technologies</a>
-- <a href="#project-structure">Project Structure</a>
-- <a href="#data-cleaning--preparation">Data Cleaning & Preparation</a>
-- <a href="#exploratory-data-analysis-eda">Exploratory Data Analysis (EDA)</a>
-- <a href="#research-questions--key-findings">Research Questions & Key Findings</a>
-- <a href="#dashboard">Dashboard</a>
-- <a href="#how-to-run-this-project">How to Run This Project</a>
-- <a href="#final-recommendations">Final Recommendations</a>
-- <a href="#author--contact">Author & Contact</a>
+- [Overview](#overview)
+- [Business Problem](#business-problem)
+- [Dataset](#dataset)
+- [Tools & Technologies](#tools--technologies)
+- [Project Structure](#project-structure)
+- [Data Cleaning & Preparation](#data-cleaning--preparation)
+- [Exploratory Data Analysis (EDA)](#exploratory-data-analysis-eda)
+- [Research Questions & Key Findings](#research-questions--key-findings)
+- [Dashboard](#dashboard)
+- [How to Run This Project](#how-to-run-this-project)
+- [Final Recommendations](#final-recommendations)
+- [Author & Contact](#author--contact)
 
----
-<h2><a class="anchor" id="overview"></a>Overview</h2>
+## Overview
 
-This project evaluates vendor performance and retail inventory dynamics to drive strategic insights for purchasing, pricing, and inventory optimization. A complete data pipeline was built using SQL for ETL, Python for analysis and hypothesis testing, and Power BI for visualization.
+This end-to-end data analytics project evaluates vendor performance and retail inventory trends to uncover actionable insights for purchasing, pricing, and inventory optimization. The workflow integrates SQL for ETL and data aggregation, Python for exploratory data analysis and hypothesis testing, and Power BI for interactive reporting.
 
----
-<h2><a class="anchor" id="business-problem"></a>Business Problem</h2>
+## Business Problem
 
-Effective inventory and sales management are critical in the retail sector. This project aims to:
-- Identify underperforming brands needing pricing or promotional adjustments
-- Determine vendor contributions to sales and profits
-- Analyze the cost-benefit of bulk purchasing
-- Investigate inventory turnover inefficiencies
-- Statistically validate differences in vendor profitability
+Effective inventory and sales management are essential for retail profitability. This project aims to:
 
----
-<h2><a class="anchor" id="dataset"></a>Dataset</h2>
+- Identify underperforming brands that require pricing or promotional adjustments.
+- Evaluate vendor contributions to overall sales and profitability.
+- Assess the cost benefits of bulk purchasing.
+- Identify inventory turnover inefficiencies and slow-moving stock.
+- Statistically validate differences in vendor profit margins.
 
-- Multiple CSV files located in `/data/` folder (sales, vendors, inventory)
-- Summary table created from ingested data and used for analysis
+## Dataset
 
----
+- Multiple CSV files containing sales, vendor, and inventory records, stored in the `data/` directory.
+- An aggregated vendor summary table generated from the ingested data for further analysis.
 
-<h2><a class="anchor" id="tools--technologies"></a>Tools & Technologies</h2>
+## Tools & Technologies
 
-- SQL (Common Table Expressions, Joins, Filtering)
-- Python (Pandas, Matplotlib, Seaborn, SciPy)
-- Power BI (Interactive Visualizations)
-- GitHub
+| Tool | Application |
+|---|---|
+| SQL | ETL, Common Table Expressions (CTEs), joins, filtering, and aggregation |
+| Python | Data cleaning, exploratory analysis, and statistical testing |
+| Pandas | Data manipulation and transformation |
+| Matplotlib & Seaborn | Data visualization and correlation analysis |
+| SciPy | Hypothesis testing |
+| Power BI | Interactive dashboards and business reporting |
+| GitHub | Version control and project documentation |
 
----
-<h2><a class="anchor" id="project-structure"></a>Project Structure</h2>
+## Project Structure
 
-```
-vendor-performance-analysis/
-│
+```text
+retail-vendor-performance-analytics/
 ├── README.md
 ├── .gitignore
 ├── requirements.txt
 ├── Vendor Performance Report.pdf
-│
-├── notebooks/                  # Jupyter notebooks
+├── data/                         # Source CSV files
+├── notebooks/
 │   ├── exploratory_data_analysis.ipynb
-│   ├── vendor_performance_analysis.ipynb
-│
-├── scripts/                    # Python scripts for ingestion and processing
+│   └── vendor_performance_analysis.ipynb
+├── scripts/
 │   ├── ingestion_db.py
 │   └── get_vendor_summary.py
-│
-├── dashboard/                  # Power BI dashboard file
-│   └── vendor_performance_dashboard.pbix
+└── dashboard/
+    ├── vendor_performance_dashboard.pbix
+    └── vendor_performance_dashboard.png
 ```
 
----
-<h2><a class="anchor" id="data-cleaning--preparation"></a>Data Cleaning & Preparation</h2>
+## Data Cleaning & Preparation
 
-- Removed transactions with:
-  - Gross Profit ≤ 0
-  - Profit Margin ≤ 0
-  - Sales Quantity = 0
-- Created summary tables with vendor-level metrics
-- Converted data types, handled outliers, merged lookup tables
+- Excluded records with gross profit ≤ 0, profit margin ≤ 0, or sales quantity = 0 from the filtered profitability analysis.
+- Created aggregated summary tables containing vendor-level performance metrics.
+- Converted data types, handled outliers, and merged relevant lookup tables.
 
----
-<h2><a class="anchor" id="exploratory-data-analysis-eda"></a>Exploratory Data Analysis (EDA)</h2>
+## Exploratory Data Analysis (EDA)
 
-**Negative or Zero Values Detected:**
-- Gross Profit: Min -52,002.78 (loss-making sales)
-- Profit Margin: Min -∞ (sales at zero or below cost)
-- Unsold Inventory: Indicating slow-moving stock
+### Negative and Zero Values
+- **Gross Profit:** Minimum of -52,002.78, indicating loss-making sales.
+- **Profit Margin:** Minimum of negative infinity (-∞), indicating an undefined margin associated with a zero denominator.
+- **Unsold Inventory:** Identified stock that may indicate slow-moving products.
 
-**Outliers Identified:**
-- High Freight Costs (up to 257K)
-- Large Purchase/Actual Prices
+### Outlier Detection
+- High freight costs reaching approximately 257K.
+- Unusually high purchase and actual prices.
 
-**Correlation Analysis:**
-- Weak between Purchase Price & Profit
-- Strong between Purchase Qty & Sales Qty (0.999)
-- Negative between Profit Margin & Sales Price (-0.179)
+### Correlation Analysis
 
----
-<h2><a class="anchor" id="research-questions--key-findings"></a>Research Questions & Key Findings</h2>
+| Variables | Observation |
+|---|---|
+| Purchase Price & Profit | Weak correlation |
+| Purchase Quantity & Sales Quantity | Strong positive correlation (0.999) |
+| Profit Margin & Sales Price | Weak negative correlation (-0.179) |
 
-1. **Brands for Promotions**: 198 brands with low sales but high profit margins
-2. **Top Vendors**: Top 10 vendors = 65.69% of purchases → risk of over-reliance
-3. **Bulk Purchasing Impact**: 72% cost savings per unit in large orders
-4. **Inventory Turnover**: $2.71M worth of unsold inventory
-5. **Vendor Profitability**:
-   - High Vendors: Mean Margin = 31.17%
-   - Low Vendors: Mean Margin = 41.55%
-6. **Hypothesis Testing**: Statistically significant difference in profit margins → distinct vendor strategies
+## Research Questions & Key Findings
 
----
-<h2><a class="anchor" id="dashboard"></a>Dashboard</h2>
+| Research Question | Key Finding |
+|---|---|
+| Which brands require promotional support? | 198 brands with low sales and high profit margins. |
+| How concentrated is vendor procurement? | The top 10 vendors account for 65.69% of purchases, indicating dependency risk. |
+| Does bulk purchasing reduce costs? | Large orders showed 72% per-unit cost savings. |
+| How much capital is tied up in unsold inventory? | Approximately $2.71 million. |
+| How do vendor profitability groups compare? | High-performing vendor group: 31.17% mean margin; low-performing vendor group: 41.55% mean margin. |
+| Are differences in vendor margins statistically significant? | Hypothesis testing indicated a statistically significant difference, supporting differentiated vendor strategies. |
 
-- Power BI Dashboard shows:
-  - Vendor-wise Sales and Margins
-  - Inventory Turnover
-  - Bulk Purchase Savings
-  - Performance Heatmaps
+## Dashboard
 
-![Vendor Performance Dashboard](images/dashboard.png)
+The Power BI dashboard summarizes retail sales, procurement, profitability, and inventory performance.
 
----
-<h2><a class="anchor" id="how-to-run-this-project"></a>How to Run This Project</h2>
+![Retail Vendor Performance & Profitability Analytics Dashboard](dashboard/vendor_performance_dashboard.png)
 
-1. Clone the repository:
-```bash
-git clone https://github.com/yourusername/vendor-performance-analysis.git
-```
-3. Load the CSVs and ingest into database:
-```bash
-python scripts/ingestion_db.py
-```
-4. Create vendor summary table:
-```bash
-python scripts/get_vendor_summary.py
-```
-5. Open and run notebooks:
+### Key Performance Indicators
+
+| KPI | Value |
+|---|---:|
+| Total Sales | $441.41M |
+| Total Purchase | $307.34M |
+| Gross Profit | $134.07M |
+| Profit Margin | 38.7% |
+| Unsold Capital | $2.71M |
+
+### Dashboard Visuals
+
+- Purchase contribution by the top 10 vendors (65.7%, rounded).
+- Top vendors and brands by sales.
+- Low-performing vendors.
+- Low-performing brands identified through sales and profit margin analysis.
+
+[View Power BI Dashboard File](dashboard/vendor_performance_dashboard.pbix)
+
+## How to Run This Project
+
+1. Clone the repository (replace `yourusername` with your GitHub username):
+
+   ```bash
+   git clone https://github.com/yourusername/retail-vendor-performance-analytics.git
+   cd retail-vendor-performance-analytics
+   ```
+
+2. Install the required Python dependencies:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. Place the source CSV files in the `data/` folder and run the ingestion script:
+
+   ```bash
+   python scripts/ingestion_db.py
+   ```
+
+4. Generate the vendor summary table:
+
+   ```bash
+   python scripts/get_vendor_summary.py
+   ```
+
+5. Open and execute the Jupyter notebooks in order:
    - `notebooks/exploratory_data_analysis.ipynb`
    - `notebooks/vendor_performance_analysis.ipynb`
-6. Open Power BI Dashboard:
-   - `dashboard/vendor_performance_dashboard.pbix`
 
----
-<h2><a class="anchor" id="final-recommendations"></a>Final Recommendations</h2>
+6. Open `dashboard/vendor_performance_dashboard.pbix` in Power BI Desktop.
 
-- Diversify vendor base to reduce risk
-- Optimize bulk order strategies
-- Reprice slow-moving, high-margin brands
-- Clear unsold inventory strategically
-- Improve marketing for underperforming vendors
+## Final Recommendations
 
----
-<h2><a class="anchor" id="author--contact"></a>Author & Contact</h2>
+- Diversify the vendor base to minimize procurement dependency risk.
+- Optimize bulk purchasing strategies while considering inventory demand.
+- Review pricing and promotional strategies for slow-moving, high-margin brands.
+- Clear unsold inventory strategically to release tied-up working capital.
+- Improve targeted marketing for underperforming vendors and brands.
 
-**Ayushi Mishra**  
-Data Analyst  
-📧 Email: techclasses0810@gmail.com  
-🔗 [LinkedIn](https://www.linkedin.com/in/ayushi-mishra-30813b174/)  
-🔗 [Portfolio](https://www.youtube.com/@techclasses0810/)
+## Author & Contact
+
+**Poonam Dongre**  
+Aspiring Data Analyst | Microsoft Certified: PL-300 & DP-900
+
+<!-- Add your LinkedIn profile and email address here. -->
