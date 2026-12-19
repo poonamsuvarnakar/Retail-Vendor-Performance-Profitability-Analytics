@@ -175,5 +175,6 @@ The Power BI dashboard summarizes retail sales, procurement, profitability, and 
 Aspiring Data Analyst | Microsoft Certified: PL-300 & DP-900
 
 <https://www.linkedin.com/in/poonam-suvarnakar-870a343b8/>
-<img width="816" height="480" alt="image" src="https://github.com/user-attachments/assets/d2c099b9-f323-4288-8075-d9251c9d85c8" />
+<img width="849" height="492" alt="image" src="https://github.com/user-attachments/assets/c3e6c4e4-8a57-410e-ac7b-a07d544ab1e8" />
+
 
